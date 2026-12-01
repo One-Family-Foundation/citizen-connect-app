@@ -1,0 +1,77 @@
+{
+ "app": "citizen_connect_app",
+ "charts": [
+  {
+   "chart_name": "Organisation by Country",
+   "label": "Organisation by Country"
+  }
+ ],
+ "content": "[{\"id\":\"Rxlq1BBd5G\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h1\\\">Welcome to Citizen Connect Workspace</span>\",\"col\":12}},{\"id\":\"3s93iK3jUB\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"aFJw_BWx3k\",\"type\":\"paragraph\",\"data\":{\"text\":\"<span class=\\\"h3\\\">Citizen Connect Metrics</span>\",\"col\":12}},{\"id\":\"KOc1kVNLRB\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Total Users\",\"col\":5}},{\"id\":\"3dpnUre69b\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Organisations Active\",\"col\":5}},{\"id\":\"6u5f7F5i-Q\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Organisation by Country\",\"col\":12}},{\"id\":\"YSXE7XKCEn\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"7kyhnLNn4v\",\"type\":\"paragraph\",\"data\":{\"text\":\"<span class=\\\"h3\\\">Key Actions Pending</span>\",\"col\":12}},{\"id\":\"XK-v0W5oCm\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Open Service Requests\",\"col\":5}},{\"id\":\"uo3-QDQ2nk\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Open Scheme Requests\",\"col\":5}},{\"id\":\"ktfJdSy_Bb\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Open Case: Community Check\",\"col\":5}},{\"id\":\"QV8szSXYFo\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Open Case: Issue\",\"col\":5}},{\"id\":\"XFyvA34OD7\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"yiJ301ehuw\",\"type\":\"paragraph\",\"data\":{\"text\":\"<span class=\\\"h3\\\">Important Links</span>\",\"col\":12}},{\"id\":\"_YDeE9QQgn\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Add New Service\",\"col\":4}},{\"id\":\"Pt2X-Pz3Aj\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Manage Existing Services\",\"col\":4}}]",
+ "creation": "2026-10-26 13:02:00.529636",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "hide_custom": 0,
+ "icon": "package-plus",
+ "idx": 0,
+ "indicator_color": "green",
+ "is_hidden": 0,
+ "label": "CC Admin: Organisation",
+ "link_type": "DocType",
+ "links": [],
+ "modified": "2026-10-26 21:13:13.278083",
+ "modified_by": "Administrator",
+ "module": "Citizen Connect App",
+ "name": "CC Admin: Organisation",
+ "number_cards": [
+  {
+   "label": "Organisations Active",
+   "number_card_name": "Total Organisations"
+  },
+  {
+   "label": "Open Service Requests",
+   "number_card_name": "Open Service Requests"
+  },
+  {
+   "label": "Total Users",
+   "number_card_name": "Users"
+  },
+  {
+   "label": "Open Scheme Requests",
+   "number_card_name": "Open Scheme Requests"
+  },
+  {
+   "label": "Open Case: Community Check",
+   "number_card_name": "Open Case: Community Check"
+  },
+  {
+   "label": "Open Case: Issue",
+   "number_card_name": "Open Case: Issue"
+  }
+ ],
+ "owner": "Administrator",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 1.0,
+ "shortcuts": [
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Manage Existing Services",
+   "link_to": "Service",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "doc_view": "New",
+   "label": "Add New Service",
+   "link_to": "Service",
+   "stats_filter": "[]",
+   "type": "DocType"
+  }
+ ],
+ "title": "CC Admin: Organisation",
+ "type": "Workspace"
+}

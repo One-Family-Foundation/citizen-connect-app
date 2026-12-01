@@ -280,3 +280,14 @@ class UserManager:
                 data={"error": str(e)},
                 error_data={"traceback": frappe.get_traceback()},
             )
+
+def on_create(doc, method=None):
+
+    user_profile = frappe.get_doc(
+            {
+                "doctype": "User Profile",
+                "user": doc.name,
+                "user_type": "Citizen",
+            }
+        )
+    user_profile.insert(ignore_permissions=True)

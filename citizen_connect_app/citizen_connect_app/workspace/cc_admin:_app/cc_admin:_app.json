@@ -1,0 +1,144 @@
+{
+ "app": "citizen_connect_app",
+ "charts": [
+  {
+   "chart_name": "Organisation by Country",
+   "label": "Organisation by Country"
+  },
+  {
+   "chart_name": "User Trend",
+   "label": "New Registrations Trend"
+  },
+  {
+   "chart_name": "Case Request by Type",
+   "label": "Case Request by Type"
+  },
+  {
+   "chart_name": "Case Request Trend",
+   "label": "New Cases Trend"
+  }
+ ],
+ "content": "[{\"id\":\"-fiEznXLkg\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h1\\\">Citizen Connect Admin Overview</span>\",\"col\":12}},{\"id\":\"5WrnbMIMJ8\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"V9GrjZqnTI\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Total Citizens Registered\",\"col\":4}},{\"id\":\"s-Q9F78luI\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Total Organisations Active\",\"col\":4}},{\"id\":\"wt364cLTsM\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Total Case Requests\",\"col\":4}},{\"id\":\"cKBJ4A2kaA\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"8v0_2bH5dl\",\"type\":\"paragraph\",\"data\":{\"text\":\"<span class=\\\"h2\\\">Review Platform Performance</span>\",\"col\":12}},{\"id\":\"Myx3sQrww_\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Open Service Requests\",\"col\":4}},{\"id\":\"lGG0fUIwrU\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Open Crisis Requests\",\"col\":4}},{\"id\":\"-XUv-0IoLO\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Open Scheme Requests\",\"col\":4}},{\"id\":\"OZ_kXx3haY\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Open Case: Community Check\",\"col\":6}},{\"id\":\"4KECXfW7-0\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Open Case: Issue\",\"col\":6}},{\"id\":\"8M6Nx8cs83\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"t7zQaTzxXs\",\"type\":\"paragraph\",\"data\":{\"text\":\"<span class=\\\"h3\\\">Configure your Gamification Platform</span>\",\"col\":12}},{\"id\":\"JtfqschlwD\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Add New Category\",\"col\":4}},{\"id\":\"u0-nBpj_dQ\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Add New Badge\",\"col\":4}},{\"id\":\"Ss_RogOsO0\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Add Gamification Rule\",\"col\":4}},{\"id\":\"PN07rqAB-Q\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"2UYZW43dqM\",\"type\":\"paragraph\",\"data\":{\"text\":\"Admin Dashboard\",\"col\":12}},{\"id\":\"n8Iu_RBIyT\",\"type\":\"chart\",\"data\":{\"chart_name\":\"New Registrations Trend\",\"col\":6}},{\"id\":\"dfKKeMeauB\",\"type\":\"chart\",\"data\":{\"chart_name\":\"New Cases Trend\",\"col\":6}},{\"id\":\"NBRSk4piHc\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Case Request by Type\",\"col\":12}},{\"id\":\"Tl5YJ5OqZ4\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Organisation by Country\",\"col\":12}},{\"id\":\"QGDBE5B8gM\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"g---ze9moA\",\"type\":\"paragraph\",\"data\":{\"text\":\"<span class=\\\"h3\\\">Manage the Platform</span>\",\"col\":12}},{\"id\":\"Z-JX4diNld\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Manage Users\",\"col\":4}},{\"id\":\"ohFKrxN6g8\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Add New User\",\"col\":4}},{\"id\":\"Y4Ba2ErOy_\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"User Permissions\",\"col\":4}},{\"id\":\"Jm2XvYp-t2\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Manage Organisations\",\"col\":4}},{\"id\":\"ZzaUHJbqnu\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Manage Posts\",\"col\":4}}]",
+ "creation": "2026-10-26 21:17:19.029246",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "hide_custom": 0,
+ "idx": 0,
+ "indicator_color": "green",
+ "is_hidden": 0,
+ "label": "CC Admin: App",
+ "link_type": "DocType",
+ "links": [],
+ "modified": "2026-10-26 21:45:47.118695",
+ "modified_by": "Administrator",
+ "module": "Citizen Connect App",
+ "name": "CC Admin: App",
+ "number_cards": [
+  {
+   "label": "Total Citizens Registered",
+   "number_card_name": "Users"
+  },
+  {
+   "label": "Total Case Requests",
+   "number_card_name": "Total Case"
+  },
+  {
+   "label": "Open Crisis Requests",
+   "number_card_name": "Open Crisis Requests"
+  },
+  {
+   "label": "Total Organisations Active",
+   "number_card_name": "Total Organisations"
+  },
+  {
+   "label": "Open Case: Community Check",
+   "number_card_name": "Open Case: Community Check"
+  },
+  {
+   "label": "Open Case: Issue",
+   "number_card_name": "Open Case: Issue"
+  },
+  {
+   "label": "Open Scheme Requests",
+   "number_card_name": "Open Scheme Requests"
+  },
+  {
+   "label": "Open Service Requests",
+   "number_card_name": "Open Service Requests"
+  }
+ ],
+ "owner": "Administrator",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 0.0,
+ "shortcuts": [
+  {
+   "color": "Grey",
+   "doc_view": "New",
+   "label": "Add Gamification Rule",
+   "link_to": "Energy Point Rule",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "New",
+   "label": "Add New Category",
+   "link_to": "Category",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Manage Users",
+   "link_to": "User",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "User Permissions",
+   "link_to": "User Permission",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "New",
+   "label": "Add New Badge",
+   "link_to": "Badge",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "New",
+   "label": "Add New User",
+   "link_to": "User",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Manage Organisations",
+   "link_to": "Organisation",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Manage Posts",
+   "link_to": "Post",
+   "stats_filter": "[]",
+   "type": "DocType"
+  }
+ ],
+ "title": "CC Admin: App",
+ "type": "Workspace"
+}
