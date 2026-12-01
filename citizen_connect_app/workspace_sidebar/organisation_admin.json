@@ -12,8 +12,8 @@
    "indent": 0,
    "keep_closed": 0,
    "label": "Overview",
-   "link_to": "NGO Admin Dashboard",
-   "link_type": "Dashboard",
+   "link_to": "CC Admin: Organisation",
+   "link_type": "Workspace",
    "show_arrow": 0,
    "type": "Link"
   },
@@ -118,11 +118,11 @@
    "type": "Link"
   }
  ],
- "modified": "2026-09-29 12:43:31.573831",
+ "modified": "2026-10-27 18:02:17.855670",
  "modified_by": "Administrator",
  "module": "Citizen Connect App",
- "name": "NGO Admin",
+ "name": "Organisation Admin",
  "owner": "Administrator",
  "standard": 1,
- "title": "NGO Admin"
+ "title": "Organisation Admin"
 }

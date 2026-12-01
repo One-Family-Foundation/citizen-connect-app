@@ -298,4 +298,7 @@ doc_events = {
         "on_trash": "citizen_connect_app.services.community_check_manager.on_trash",
         "on_trash": "citizen_connect_app.services.issue_manager.on_trash",
     },
+    "User":{
+        "after_insert":"citizen_connect_app.services.user.on_create"
+    }
 }
