@@ -31,6 +31,7 @@ def get_profile(organisation: str) -> Result:
                 "website_url",
                 "logo",
                 "is_active",
+                "custom_donation",
                 "country",
                 "geo_l1",
                 "geo_l2",
