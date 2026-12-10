@@ -7,7 +7,9 @@ from citizen_connect_app.models.utils import Location
 
 class CommunityCheck(BaseModel):
     user_id: Optional[str] = None
-
+    user_name: Optional[str] = None
+    email_id: Optional[str] = None
+    mobile_no: Optional[str] = None
     location: Optional[Location] = None
 
     title: Optional[str] = None

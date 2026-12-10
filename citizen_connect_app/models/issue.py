@@ -1,17 +1,20 @@
 from typing import Optional, Annotated
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator , EmailStr
 
 from citizen_connect_app.models.utils import Location, Category
 
 
 class Issue(BaseModel):
     user_id: Optional[str] = None
+    user_name: Optional[str] = None
+    email_id: Optional[EmailStr] = None
+    mobile_no: Optional[str] = None
     title:Annotated[str, Field(min_length=10, max_length=120)]
     description: Annotated[str, Field(min_length=10, max_length=3000)]
     urgency: str
     allow_contact: bool = False
-
+     
     location: Optional[Location] = None
     category: Category
 
