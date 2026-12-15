@@ -28,6 +28,7 @@
   "user_details_section",
   "user_id",
   "user_profile",
+  "language",
   "column_break_cbtz",
   "user_name",
   "email_id",
@@ -48,6 +49,8 @@
   "allocation_details_section",
   "ngo_admin",
   "ngo",
+  "accept_donation",
+  "donation_link",
   "section_break_hzot",
   "case_summary"
  ],
@@ -300,12 +303,34 @@
    "fieldname": "case_summary",
    "fieldtype": "Long Text",
    "label": "Case Summary"
+  },
+  {
+   "fetch_from": "user_id.language",
+   "fieldname": "language",
+   "fieldtype": "Data",
+   "label": "Language"
+  },
+  {
+   "default": "0",
+   "fetch_from": "ngo.custom_donation",
+   "fieldname": "accept_donation",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Accept Donation"
+  },
+  {
+   "fetch_from": "ngo.custom_donation_link",
+   "fieldname": "donation_link",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Donation Link"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
+ "link_display_mode": "Search",
  "links": [],
- "modified": "2026-10-06 22:06:49.719824",
+ "modified": "2026-12-15 17:33:16.577844",
  "modified_by": "Administrator",
  "module": "Citizen Connect App",
  "name": "Case",
