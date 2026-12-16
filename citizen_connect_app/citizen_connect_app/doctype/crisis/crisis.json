@@ -101,7 +101,7 @@
    "fieldname": "collaborators",
    "fieldtype": "Table",
    "label": "Collaborators",
-   "options": "User Child Table"
+   "options": "Organisation Child Table"
   },
   {
    "fieldname": "crisis_summary",
@@ -172,8 +172,9 @@
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
+ "link_display_mode": "Search",
  "links": [],
- "modified": "2026-09-22 12:18:46.277816",
+ "modified": "2026-12-15 22:39:34.388358",
  "modified_by": "Administrator",
  "module": "Citizen Connect App",
  "name": "Crisis",

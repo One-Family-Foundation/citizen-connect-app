@@ -143,8 +143,7 @@ permission_query_conditions = {
     "Organisation" :"citizen_connect_app.services.permission_manager.ngo_profile_query",
     "Opportunity Form" : "citizen_connect_app.services.permission_manager.opportunity_form_query",
     "Scheme" : "citizen_connect_app.services.permission_manager.scheme_list_query",
-    "Service" : "citizen_connect_app.services.permission_manager.service_list_query"
-    
+    "Service" : "citizen_connect_app.services.permission_manager.service_list_query" 
 }
 
 # Document Events
