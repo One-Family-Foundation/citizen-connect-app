@@ -3,7 +3,7 @@ import frappe
 from citizen_connect_app.models.emergency import Emergency
 from citizen_connect_app.utils.error_logger import ErrorLogger
 from samaaja.utils.result import Result
-
+from citizen_connect_app.utils.commons import create_media_url
 
 MIN_LIMIT = 1
 MAX_LIMIT = 100
@@ -61,7 +61,12 @@ def get_emergencies(
         )
 
         emergencies = [
-            Emergency(**emergency).model_dump()
+            Emergency( 
+                **{
+                    **emergency,
+                    "icon": create_media_url(emergency.get("icon"))
+                    if emergency.get("icon") else None
+                }).model_dump()
             for emergency in emergency_rows
         ]
 
