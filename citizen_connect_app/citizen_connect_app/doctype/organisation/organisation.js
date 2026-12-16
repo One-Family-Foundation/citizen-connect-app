@@ -49,8 +49,21 @@ frappe.ui.form.on("Organisation", {
             load_l2_map(),
             load_geo_l2_map()
         ]);
+        toggle_donation_link(frm);
+        if (frappe.user.has_role("NGO Admin Role Profile")) {
+        frm.set_df_property("custom_status", "read_only", 1);
+         frm.set_df_property("custom_status", "hidden", 0);
+    }
+    },
+    custom_donation(frm) {
+        toggle_donation_link(frm);
     },
 
+    custom_donation_link(frm) {
+        if (frm.doc.custom_donation_link) {
+            validate_donation_link(frm);
+        }
+    },
     setup(frm) {
         // Category L1
         frm.set_query("category_l1", () => ({
@@ -117,6 +130,7 @@ frm.set_query("geo_l1", () => {
     validate(frm) {
         sync_l2(frm, true);
         sync_geo_l2(frm, true);
+        validate_donation_link(frm);
     }
 });
 
@@ -207,4 +221,43 @@ function sync_geo_l2(frm, silent = false) {
         });
     }
 }
+function toggle_donation_link(frm) {
+    frm.toggle_display(
+        "custom_donation_link",
+        !!frm.doc.custom_donation
+    );
 
+    frm.toggle_reqd(
+        "custom_donation_link",
+        !!frm.doc.custom_donation
+    );
+
+    if (!frm.doc.custom_donation && frm.doc.custom_donation_link) {
+        frm.set_value("custom_donation_link", "");
+    }
+}
+
+function validate_donation_link(frm) {
+    const url = (frm.doc.custom_donation_link || "").trim();
+
+    if (!frm.doc.custom_donation) return;
+
+    if (!url) {
+        frappe.throw(__("Please enter the Donation Link."));
+    }
+
+    try {
+        const parsed = new URL(url);
+
+        if (
+            !["http:", "https:"].includes(parsed.protocol) ||
+            !parsed.hostname.includes(".")
+        ) {
+            throw new Error("Invalid URL");
+        }
+    } catch (e) {
+        frappe.throw(
+            __("Please enter a valid Donation URL starting with https:// or http://.")
+        );
+    }
+}
