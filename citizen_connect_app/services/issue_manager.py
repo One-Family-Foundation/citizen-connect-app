@@ -55,12 +55,16 @@ def create(issue_data: dict) -> Result:
 
         
         user_id = None
+        user_name = None
+        email_id = None
+        mobile_no = None
         if frappe.session.user != "Guest":
              user = frappe.get_doc("User", frappe.session.user)
              user_id = user.name
         else:
-            user_id = issue.user_id
-
+            user_name = issue.user_name
+            email_id = issue.email_id
+            mobile_no = issue.mobile_no
         user_profile = None
         if user_id:
              user_profile = frappe.db.get_value(
@@ -73,6 +77,9 @@ def create(issue_data: dict) -> Result:
                "type": "Issue",
                "title":issue.title,
                 "user_id": user_id,
+                "user_name": user_name,
+                "email_id": email_id,
+                "mobile_no": mobile_no,
                 "user_profile":user_profile,
                 "category": issue.category.l1 if issue.category else None,
                 "urgency": issue.urgency,
