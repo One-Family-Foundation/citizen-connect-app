@@ -33,7 +33,7 @@ env.bak/
 venv.bak/
 
 # Dependency directories
-node_modules/
+node_modules
 jspm_packages/
 
 # IDEs and editors
@@ -55,6 +55,7 @@ jspm_packages/
 .aider*
 automation/playwright/playwright-report/
 automation/playwright/test-results/
-node_modules/
+node_modules
 playwright-report/
 test-results/
+yarn.lock
