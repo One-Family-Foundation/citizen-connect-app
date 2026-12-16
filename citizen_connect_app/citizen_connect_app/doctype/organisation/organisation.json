@@ -22,6 +22,11 @@
   "registration_number",
   "website_url",
   "logo",
+  "section_break_cibw",
+  "donation",
+  "donation_link",
+  "organisation_type",
+  "status",
   "ngo_admins_section",
   "ngo_admin",
   "location_details_section",
@@ -156,12 +161,40 @@
    "fieldname": "ngo_admins_section",
    "fieldtype": "Section Break",
    "label": "Organisation Admins"
+  },
+  {
+   "fieldname": "section_break_cibw",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "donation",
+   "fieldtype": "Check",
+   "label": "Donation"
+  },
+  {
+   "fieldname": "donation_link",
+   "fieldtype": "Data",
+   "label": "Donation Link"
+  },
+  {
+   "fieldname": "organisation_type",
+   "fieldtype": "Select",
+   "label": "Organisation Type",
+   "options": "Non-Profits\nCorporate\nDonors\nGovernment"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Pending\nApproved\nRejected"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
+ "link_display_mode": "Search",
  "links": [],
- "modified": "2026-10-09 12:23:07.584336",
+ "modified": "2026-12-16 15:21:48.284059",
  "modified_by": "Administrator",
  "module": "Citizen Connect App",
  "name": "Organisation",
