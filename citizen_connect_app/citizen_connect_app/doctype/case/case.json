@@ -312,14 +312,14 @@
   },
   {
    "default": "0",
-   "fetch_from": "ngo.custom_donation",
+   "fetch_from": "ngo.donation",
    "fieldname": "accept_donation",
    "fieldtype": "Check",
    "hidden": 1,
    "label": "Accept Donation"
   },
   {
-   "fetch_from": "ngo.custom_donation_link",
+   "fetch_from": "ngo.donation_link",
    "fieldname": "donation_link",
    "fieldtype": "Data",
    "hidden": 1,
@@ -330,7 +330,7 @@
  "index_web_pages_for_search": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-15 17:33:16.577844",
+ "modified": "2026-12-18 11:21:47.484408",
  "modified_by": "Administrator",
  "module": "Citizen Connect App",
  "name": "Case",
