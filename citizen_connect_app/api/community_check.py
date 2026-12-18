@@ -12,6 +12,9 @@ def create_community_check():
     try:
         data = {
             "user_id": frappe.form_dict.get("user_id"),
+            "user_name": frappe.form_dict.get("user_name"),
+            "email_id": frappe.form_dict.get("email_id"),
+            "mobile_no": frappe.form_dict.get("mobile_no"),
             "title":frappe.form_dict.get("title"),
             "description":frappe.form_dict.get("description"),
             "water_supply": frappe.form_dict.get("water_supply"),

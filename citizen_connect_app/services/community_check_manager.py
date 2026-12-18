@@ -54,12 +54,19 @@ def create(community_check_data: dict) -> Result:
             location.geo2 = location_result.data.geo2
 
         user_id = None
-        
+        user_name = None
+        email_id = None
+        mobile_no = None
+        user_profile = None
         if frappe.session.user != "Guest":
             user_id = frappe.session.user
+           
 
         else :
             user_id = community_check.user_id
+            user_name = community_check.user_name
+            email_id = community_check.email_id
+            mobile_no = community_check.mobile_no
 
         user_profile = None
         if user_id:
@@ -73,7 +80,11 @@ def create(community_check_data: dict) -> Result:
             "doctype": "Case",
             "type": "Community Check",
             "user_id": user_id,
+            "user_id": user_id,
             "user_profile":user_profile,
+            "user_name": user_name,
+            "email_id": email_id,
+            "mobile_no": mobile_no,
             "title":community_check.title,
             "description":community_check.description,
             "category":"Infra & Housing",
