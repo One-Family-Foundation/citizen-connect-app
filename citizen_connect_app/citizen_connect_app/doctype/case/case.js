@@ -13,11 +13,6 @@ frappe.ui.form.on("Case", {
         toggle_case_summary(frm);
     },
 
-    before_workflow_action(frm) {
-        if (frm.selected_workflow_action === "Complete" && !(frm.doc.case_summary || "").trim()) {
-            frappe.throw(__("Please enter the Case Summary before completing the case."));
-        }
-    },
 });
 
 function set_ngo_admin_filter(frm) {
@@ -54,9 +49,9 @@ function set_ngo_admin_filter(frm) {
 
 
 function toggle_case_summary(frm) {
-    const state = frm.doc.workflow_state;
-    const show = ["In progress", "Resolved", "Closed"].includes(state);
+    const state = frm.doc.workflow_state.toLowerCase();
+    const show = ["in progress", "resolved", "closed"].includes(state);
 
     frm.toggle_display("case_summary", show);
-    frm.set_df_property("case_summary", "read_only", state === "In progress" ? 0 : 1);
+    frm.set_df_property("case_summary", "read_only", state === "in progress" ? 0 : 1);
 }
