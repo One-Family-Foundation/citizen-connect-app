@@ -61,12 +61,7 @@ def get_emergencies(
         )
 
         emergencies = [
-            Emergency( 
-                **{
-                    **emergency,
-                    "icon": create_media_url(emergency.get("icon"))
-                    if emergency.get("icon") else None
-                }).model_dump()
+            Emergency(**emergency,).model_dump()
             for emergency in emergency_rows
         ]
 

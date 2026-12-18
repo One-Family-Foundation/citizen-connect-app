@@ -8,7 +8,6 @@
  "engine": "InnoDB",
  "field_order": [
   "country",
-  "icon",
   "title",
   "description",
   "number"
@@ -20,12 +19,6 @@
    "in_list_view": 1,
    "label": "Country",
    "options": "Country",
-   "reqd": 1
-  },
-  {
-   "fieldname": "icon",
-   "fieldtype": "Attach Image",
-   "label": "Icon",
    "reqd": 1
   },
   {
@@ -55,7 +48,7 @@
  "index_web_pages_for_search": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-16 12:16:28.770188",
+ "modified": "2026-12-18 16:57:52.423938",
  "modified_by": "Administrator",
  "module": "Citizen Connect App",
  "name": "Emergency",
