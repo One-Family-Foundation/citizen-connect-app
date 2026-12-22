@@ -276,7 +276,13 @@ def get_profile(user_id: str, lang: str = "en") -> Result:
                         }
                     }
                 )
-
+        organisation_name = None
+        if profile.org_name:
+            organisation_name = frappe.db.get_value(
+                "Organisation",
+                profile.org_name,
+                "org_name"
+            )
         profile_data = {
             "user_info": {
                 "id": profile.name,
@@ -286,7 +292,7 @@ def get_profile(user_id: str, lang: str = "en") -> Result:
                 "phone": profile.phone,
                 "type": profile.user_type,
                 "profile_image": profile_image,
-                "org_name": profile.org_name,
+                "org_name": organisation_name,
 
                 "location": {
                     "country": {

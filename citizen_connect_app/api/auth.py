@@ -60,7 +60,7 @@ def login(email, otp):
 
 
 @frappe.whitelist(allow_guest=True)
-def register(full_name, email, mobile_no=None, location=None):
+def register(full_name, email, mobile_no=None, location=None , organisation_id=None):
     try:
         if isinstance(location, str) and location.strip():
             try:
@@ -73,6 +73,7 @@ def register(full_name, email, mobile_no=None, location=None):
             email=email,
             mobile_no=mobile_no,
             location=location,
+            organisation_id=organisation_id,
         )
         return result.to_custom_response()
 
