@@ -232,7 +232,6 @@ CRISIS_BASE_QUERY = """
         c.time,
         c.location_name,
         c.location_address,
-        c.verification_status,
  
         country.country_name AS country,
         g1.geo_l1 AS geography_l1,
