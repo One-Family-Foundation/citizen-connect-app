@@ -9,11 +9,11 @@ from citizen_connect_app.utils.error_logger import ErrorLogger
 from citizen_connect_app.models.user import UserSummary
 from citizen_connect_app.models.utils import Location
 from citizen_connect_app.models.utils import MediaResponse
-
+from citizen_connect_app.utils.commons import create_media_url
 class UserManager:
 
     @staticmethod
-    def register(full_name, email, mobile_no, location):
+    def register(full_name, email, mobile_no, location , organisation_id=None):
         email = (email or "").strip().lower()
 
         if not OTPService.is_verified(email):
@@ -37,7 +37,25 @@ class UserManager:
 
         if frappe.db.exists("User", {"email": user_data.email}):
             return Result.bad_request(message="Email already registered.")
-        
+        organisation = None
+        if organisation_id:
+            organisation = frappe.db.exists(
+                "Organisation",
+                organisation_id
+            )
+            if not organisation:
+                return Result.bad_request(
+                    message="Invalid Organisation."
+                )
+        organisation_data = None
+        if organisation:
+            organisation_data = frappe.db.get_value(
+                "Organisation",
+                organisation,
+                ["org_name", "logo"],
+                as_dict=True   
+            )
+        as_dict=True      
         country = None
         geo_l1 = None
         geo_l2 = None
@@ -94,6 +112,7 @@ class UserManager:
                     "country": country if location else None,
                     "geo_l1": geo_l1 if location else None,
                     "geo_l2": geo_l2 if location else None,
+                    "org_name": organisation,
                 }
             )
             user_profile.insert(ignore_permissions=True)
@@ -113,6 +132,10 @@ class UserManager:
                     "email": user.email,
                     "mobile_no": user.mobile_no,
                     "sid": frappe.session.sid,
+                    "organisation": {
+                        "name": organisation_data.org_name,
+                        "logo": organisation_data.logo,
+                    }if organisation_data else None,
                 },
             )
 
@@ -235,13 +258,24 @@ class UserManager:
                     "phone",
                    "country",
                    "geo_l1",
-                   "geo_l2"
+                   "geo_l2",
+                   "org_name"
                 ]
             )
+            
             phone = profile[0] if profile else None
             country = profile[1] if profile else None
             geo_l1 = profile[2] if profile else None
             geo_l2 = profile[3] if profile else None
+            org_name = profile[4] if profile else None
+            organisation_data = None
+            if org_name:
+                organisation_data = frappe.db.get_value(
+                    "Organisation",
+                    org_name,
+                    ["org_name", "logo"],
+                    as_dict=True
+                )
             geo_l1_name = None
             if geo_l1:
                geo_l1_name = frappe.db.get_value(
@@ -268,6 +302,10 @@ class UserManager:
                         "geo_l1": geo_l1_name,
                         "geo_l2": geo_l2_name,
                     },
+                    "organisation": {
+                        "name": organisation_data.org_name,
+                        "logo": organisation_data.logo,
+                    } if organisation_data else None,
                     "sid": frappe.session.sid,
                 },
             )

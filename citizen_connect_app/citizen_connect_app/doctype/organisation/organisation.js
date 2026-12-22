@@ -50,6 +50,107 @@ frappe.ui.form.on("Organisation", {
             load_geo_l2_map()
         ]);
         toggle_donation_link(frm);
+        if (!frm.is_new()) {
+
+    frm.add_custom_button(
+        __("Share Registration URL"),
+        () => {
+            const link = get_registration_link(frm);
+
+            frappe.utils.copy_to_clipboard(link);
+
+            frappe.show_alert({
+                message: __("Registration URL copied successfully"),
+                indicator: "green"
+            });
+        },
+        __("Share Registration")
+    );
+
+    frm.add_custom_button(
+        __("Share Registration QR"),
+        () => {
+            const link = get_registration_link(frm);
+
+            const qr_url =
+                `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(link)}`;
+
+            const dialog = new frappe.ui.Dialog({
+                title: __("Registration QR Code"),
+                fields: [
+                    {
+                        fieldtype: "HTML",
+                        fieldname: "qr_preview"
+                    }
+                ]
+            });
+
+            dialog.fields_dict.qr_preview.$wrapper.html(`
+                <div style="text-align:center;padding:15px;">
+                    <img src="${qr_url}"
+                         style="width:250px;height:250px;">
+                    <br><br>
+                  <div style="display:flex; justify-content:center; gap:10px; margin-top:15px;">
+    <button class="btn btn-primary" id="share-qr">
+        <i class="fa fa-share-alt"></i>
+        ${__("Share QR")}
+    </button>
+
+    <button class="btn btn-default" id="download-qr">
+        <i class="fa fa-download"></i>
+        ${__("Download QR")}
+    </button>
+</div>
+                </div>
+            `);
+
+            dialog.show();
+            dialog.$wrapper.find("#share-qr").on("click", async () => {
+    try {
+        const response = await fetch(qr_url);
+        const blob = await response.blob();
+
+        const file = new File(
+            [blob],
+            "organisation-registration-qr.png",
+            { type: "image/png" }
+        );
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({
+                title: "Organisation Registration",
+                text: "Scan this QR code to register with our organisation.",
+                files: [file]
+            });
+        } else if (navigator.share) {
+            await navigator.share({
+                title: "Organisation Registration",
+                text: link
+            });
+        } else {
+            frappe.utils.copy_to_clipboard(link);
+
+            frappe.show_alert({
+                message: __("Registration URL copied. You can share it manually."),
+                indicator: "green"
+            });
+        }
+    } catch (error) {
+        if (error.name !== "AbortError") {
+            frappe.msgprint(__("Unable to share QR code."));
+        }
+    }
+});
+            dialog.$wrapper.find("#download-qr").on("click", () => {
+                const a = document.createElement("a");
+                a.href = qr_url;
+                a.download = "organisation-registration-qr.png";
+                a.click();
+            });
+        },
+        __("Share Registration")
+    );
+}
         if (frappe.user.has_role("NGO Admin Role Profile")) {
         frm.set_df_property("status", "read_only", 1);
          frm.set_df_property("status", "hidden", 0);
@@ -58,7 +159,7 @@ frappe.ui.form.on("Organisation", {
     donation(frm) {
         toggle_donation_link(frm);
     },
-
+    
     donation_link(frm) {
         if (frm.doc.donation_link) {
             validate_donation_link(frm);
@@ -260,4 +361,11 @@ function validate_donation_link(frm) {
             __("Please enter a valid Donation URL starting with https:// or http://.")
         );
     }
+}
+function get_registration_link(frm) {
+    const frontend_url = window.location.hostname.startsWith("dev.")
+        ? "https://dev.citizen-connect.org"
+        : "https://citizen-connect.org";
+
+    return `${frontend_url}/en/signup?next=%2Fprofile&organisation_id=${encodeURIComponent(frm.doc.name)}`;
 }
