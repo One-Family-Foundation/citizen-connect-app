@@ -10,6 +10,14 @@ from citizen_connect_app.models.user import UserSummary
 from citizen_connect_app.models.utils import Location
 from citizen_connect_app.models.utils import MediaResponse
 
+logger = frappe.logger(
+    "citizen_connect_app",
+    allow_site=True,
+    file_count=50
+)
+
+logger.setLevel("DEBUG")
+
 class UserManager:
 
     @staticmethod
@@ -282,6 +290,10 @@ class UserManager:
             )
 
 def on_create(doc, method=None):
+
+    if not doc.get_social_login_userid("google"):
+        return
+
 
     user_profile = frappe.get_doc(
             {
