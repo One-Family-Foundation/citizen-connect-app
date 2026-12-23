@@ -103,6 +103,7 @@ class UserManager:
             )
             user.insert(ignore_permissions=True)
 
+
             user_profile = frappe.get_doc(
                 {
                     "doctype": "User Profile",
@@ -320,7 +321,8 @@ class UserManager:
             )
 
 def on_create(doc, method=None):
-
+    if not doc.get_social_login_userid("google"):
+        return
     user_profile = frappe.get_doc(
             {
                 "doctype": "User Profile",
