@@ -42,43 +42,6 @@ class ServiceManager:
                 # All L2s under the selected L1
                 filters.append("s.category_l1 = %s")
                 values.append(category_l1)
-            if country:
-                filters.append("s.service_country = %s")
-                values.append(country)
-            if geo1:
-                geo1_id = frappe.db.get_value(
-                    "Geography L1",
-                    {"geo_l1": geo1},
-                    "name"
-                )
-                filters.append("""
-                    EXISTS (
-                        SELECT 1
-                        FROM `tabChild Geo L1` cgl1
-                        WHERE cgl1.parent = s.name
-                          AND cgl1.parenttype = 'Service'
-                          AND cgl1.parentfield = 'service_geo1'
-                          AND cgl1.geo_l1 = %s
-                    )
-                """)
-                values.append(geo1_id or geo1)
-            if geo2:
-                geo2_id = frappe.db.get_value(
-                    "Geography L2",
-                    {"geo_l2": geo2},
-                    "name"
-                )
-                filters.append("""
-                    EXISTS (
-                        SELECT 1
-                        FROM `tabChild Geo L2` cgl2
-                        WHERE cgl2.parent = s.name
-                          AND cgl2.parenttype = 'Service'
-                          AND cgl2.parentfield = 'service_geo2'
-                          AND cgl2.geo_l2 = %s
-                        )
-                """)
-                values.append(geo2_id or geo2)
             if service_status:
                 filters.append("s.service_status = %s")
                 values.append(service_status)
@@ -86,6 +49,62 @@ class ServiceManager:
                 filters.append("s.availability_status = %s")
                 values.append(availability_status)
 
+            # Location levels in priority order: (condition, value)
+            levels = []
+
+            if geo2:
+                geo2_id = frappe.db.get_value("Geography L2", {"geo_l2": geo2}, "name")
+                levels.append(("""
+                    EXISTS (
+                        SELECT 1 FROM `tabChild Geo L2` cgl2
+                        WHERE cgl2.parent = s.name
+                          AND cgl2.parenttype = 'Service'
+                          AND cgl2.parentfield = 'service_geo2'
+                          AND cgl2.geo_l2 = %s
+                    )
+                """, geo2_id or geo2))
+
+            if geo1:
+                geo1_id = frappe.db.get_value("Geography L1", {"geo_l1": geo1}, "name")
+                levels.append(("""
+                    EXISTS (
+                        SELECT 1 FROM `tabChild Geo L1` cgl1
+                        WHERE cgl1.parent = s.name
+                          AND cgl1.parenttype = 'Service'
+                          AND cgl1.parentfield = 'service_geo1'
+                          AND cgl1.geo_l1 = %s
+                    )
+                """, geo1_id or geo1))
+
+            if country:
+                # Country applies to every level
+                filters.append("s.service_country = %s")
+                values.append(country)
+                levels.append(("1 = 1", None))
+
+            # Use the first level that has at least one match
+            for condition, value in levels:
+                level_filters = filters + [condition]
+                level_values = values + ([value] if value is not None else [])
+
+                if frappe.db.sql(
+                    f"SELECT 1 FROM `tabService` s WHERE {' AND '.join(level_filters)} LIMIT 1",
+                    level_values,
+                ):
+                    filters, values = level_filters, level_values
+                    break
+            else:
+                # Location was sent but nothing matched
+                if levels:
+                    return Result.success(
+                        message="Services fetched successfully.",
+                        data={
+                            "services": [],
+                            "limit": limit,
+                            "offset": offset,
+                            "has_more": False,
+                        },
+                    )
             where_clause = ""
             if filters:
                 where_clause = "WHERE " + " AND ".join(filters)
