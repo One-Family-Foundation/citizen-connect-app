@@ -10,6 +10,15 @@ from citizen_connect_app.models.user import UserSummary
 from citizen_connect_app.models.utils import Location
 from citizen_connect_app.models.utils import MediaResponse
 from citizen_connect_app.utils.commons import create_media_url
+
+logger = frappe.logger(
+    "citizen_connect_app",
+    allow_site=True,
+    file_count=50
+)
+
+logger.setLevel("DEBUG")
+
 class UserManager:
 
     @staticmethod
