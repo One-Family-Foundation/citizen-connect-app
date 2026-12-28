@@ -7,6 +7,8 @@
  "engine": "InnoDB",
  "field_order": [
   "user",
+  "org",
+  "org_logo",
   "description",
   "column_break_eyrl",
   "category_l1",
@@ -77,12 +79,25 @@
    "fieldtype": "Link",
    "label": "Likes",
    "options": "User"
+  },
+  {
+   "fieldname": "org",
+   "fieldtype": "Link",
+   "label": "Organisation",
+   "options": "Organisation"
+  },
+  {
+   "fetch_from": "org.logo",
+   "fieldname": "org_logo",
+   "fieldtype": "Data",
+   "label": "Organisation Logo"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
+ "link_display_mode": "Search",
  "links": [],
- "modified": "2026-09-15 23:06:57.517782",
+ "modified": "2026-12-28 12:19:34.359170",
  "modified_by": "Administrator",
  "module": "Citizen Connect App",
  "name": "Post",

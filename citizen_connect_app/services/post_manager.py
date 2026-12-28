@@ -94,6 +94,10 @@ def get_list(
                 p.name AS id,
                 p.description,
                 p.user,
+                p.org,
+                p.org_logo,
+                o.org_name AS organisation_name,
+                o.logo AS organisation_logo,
                 p.creation,
                 p.modified,
                 c.country_name AS country,
@@ -107,6 +111,8 @@ def get_list(
                 ON g1.name = p.geography_l1
             LEFT JOIN `tabGeography L2` g2
                 ON g2.name = p.geography_l2
+            LEFT JOIN `tabOrganisation` o
+                ON o.name = p.org
             {where_clause}
             ORDER BY p.creation DESC
             LIMIT %s OFFSET %s
@@ -249,7 +255,20 @@ def get_list(
                     "l2": None,
                 },
 
-                "user": user_summaries_by_email.get(row["user"]),
+                "user":(
+                    user_summaries_by_email.get(row["user"]).model_copy(
+                        update={
+                            "full_name": row["organisation_name"],
+                            "type": "Organisation",
+                            "profile_picture":{
+                                "media": create_media_url(row["org_logo"] or row["organisation_logo"]),
+                                "caption": None,
+                            } if (row["org_logo"] or row["organisation_logo"]) else None,
+                        }
+                    )
+                    if row.get("org")
+                    else user_summaries_by_email.get(row["user"])
+                ),
             }
 
             posts.append(

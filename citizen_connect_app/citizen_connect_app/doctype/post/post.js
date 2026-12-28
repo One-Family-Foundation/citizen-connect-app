@@ -1,8 +1,13 @@
-// Copyright (c) 2026, One Family Foundation and contributors
-// For license information, please see license.txt
+frappe.ui.form.on("Post", {
+    onload(frm) {
+        if (frm.is_new()) {
+            frm.set_value("user", frappe.session.user);
+        }
 
-// frappe.ui.form.on("Post", {
-// 	refresh(frm) {
-
-// 	},
-// });
+        frm.set_query("org", function () {
+            return {
+                query: "citizen_connect_app.citizen_connect_app.doctype.post.post.get_user_organisations"
+            };
+        });
+    }
+});
