@@ -33,8 +33,7 @@ def get_profile(organisation: str) -> Result:
                 "is_active",
                 "custom_donation",
                 "country",
-                "geo_l1",
-                "geo_l2",
+                
             ],
             as_dict=True,
         )
