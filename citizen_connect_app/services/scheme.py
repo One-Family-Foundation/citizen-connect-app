@@ -223,41 +223,32 @@ class SchemeManager:
             filters.append("c.name = %s")
             values.append(country)
 
-        if geo1:
-            geo1_id = frappe.db.get_value(
-                "Geography L1",
-                {"geo_l1": geo1},
-                "name"
-            )
-            filters.append("""
-                EXISTS (
-                    SELECT 1
-                    FROM `tabChild Geo L1` cgl1
-                    WHERE cgl1.parent = s.name
-                      AND cgl1.parenttype = 'Scheme'
-                      AND cgl1.parentfield = 'geo_l1'
-                      AND cgl1.geo_l1 = %s
-                )
-            """)
-            values.append(geo1_id or geo1)
+        levels = []
 
         if geo2:
-            geo2_id = frappe.db.get_value(
-                 "Geography L2",
-                 {"geo_l2": geo2},
-                 "name"
-            )
-            filters.append("""
+            geo2_id = frappe.db.get_value("Geography L2", {"geo_l2": geo2}, "name")
+            levels.append(("""
                 EXISTS (
-                    SELECT 1
-                    FROM `tabChild Geo L2` cgl2
+                    SELECT 1 FROM `tabChild Geo L2` cgl2
                     WHERE cgl2.parent = s.name
                       AND cgl2.parenttype = 'Scheme'
                       AND cgl2.parentfield = 'geo_l2'
                       AND cgl2.geo_l2 = %s
                 )
-            """)
-            values.append(geo2_id or geo2)
+            """, geo2_id or geo2))
+
+        if geo1:
+            geo1_id = frappe.db.get_value("Geography L1", {"geo_l1": geo1}, "name")
+            levels.append(("""
+                EXISTS (
+                    SELECT 1 FROM `tabChild Geo L1` cgl1
+                    WHERE cgl1.parent = s.name
+                      AND cgl1.parenttype = 'Scheme'
+                      AND cgl1.parentfield = 'geo_l1'
+                      AND cgl1.geo_l1 = %s
+                )
+            """, geo1_id or geo1))
+            
 
         # Other filters
         if gender:
@@ -276,11 +267,22 @@ class SchemeManager:
             values.append(status)
       
 
-        where_clause = ""
-        if filters:
-            where_clause = "WHERE " + " AND ".join(filters)
+        if country:
+            levels.append(("1 = 1", None))  # country is already in filters
 
-        return where_clause, values
+        for condition, value in levels:
+            level_values = values + ([value] if value is not None else [])
+            where_clause = "WHERE " + " AND ".join(filters + [condition])
+            if frappe.db.sql(
+                f"SELECT 1 {SchemeManager._JOINS} {where_clause} LIMIT 1",
+                level_values,
+            ):
+                return where_clause, level_values
+
+        if levels:
+            filters.append("1 = 0")  # nothing matched: empty list
+
+        return "WHERE " + " AND ".join(filters), values
 
     @staticmethod
     def _create_scheme_summary(row: dict, lang: str = "en") -> SchemeSummary:

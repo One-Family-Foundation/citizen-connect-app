@@ -98,7 +98,7 @@ def get_list(
                 p.modified,
                 c.country_name AS country,
                 g1.geo_l1 AS geography_l1,
-                g2.geo_2 AS geography_l2,
+                g2.geo_l2 AS geography_l2,
                 p.category_l1
             FROM `tabPost` p
             LEFT JOIN `tabCountry` c
@@ -443,36 +443,37 @@ def like_post(post_id: str) -> Result:
             message="Unable to like post."
         )
 
-def build_filters(
-    category_l1=None,
-    country=None,
-    geography_l1=None,
-    geography_l2=None,
-):
-    conditions = []
-    values = []
+def build_filters(category_l1=None, country=None, geography_l1=None, geography_l2=None):
+    conditions, values = [], []
 
     if category_l1:
         conditions.append("p.category_l1 = %s")
         values.append(category_l1)
-
     if country:
         conditions.append("p.country = %s")
         values.append(country)
 
-    if geography_l1:
-        conditions.append("g1.geo_l1 = %s")
-        values.append(geography_l1)
-
+    # Fallback order: Geo L2 -> Geo L1 -> Country
+    levels = []
     if geography_l2:
-        conditions.append("g2.geo_2 = %s")
-        values.append(geography_l2)
+        geo2_id = frappe.db.get_value("Geography L2", {"geo_l2": geography_l2}, "name")
+        levels.append(("p.geography_l2 = %s", [geo2_id or geography_l2]))
+    if geography_l1:
+        geo1_id = frappe.db.get_value("Geography L1", {"geo_l1": geography_l1}, "name")
+        levels.append(("p.geography_l1 = %s", [geo1_id or geography_l1]))
+    if country:
+        levels.append(("1 = 1", []))
 
-    where_clause = ""
-    if conditions:
-        where_clause = "WHERE " + " AND ".join(conditions)
+    for condition, extra in levels:
+        where_clause = "WHERE " + " AND ".join(conditions + [condition])
+        if frappe.db.sql(f"SELECT 1 FROM `tabPost` p {where_clause} LIMIT 1", values + extra):
+            return where_clause, values + extra
 
-    return where_clause, values  
+    if levels:
+        conditions.append("1 = 0")  # nothing matched: empty list
+
+    where_clause = "WHERE " + " AND ".join(conditions) if conditions else ""
+    return where_clause, values
 
 def count_user_post(user_id: str) -> Result:
     post_count = frappe.db.count(
